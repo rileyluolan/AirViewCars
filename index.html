@@ -19,7 +19,7 @@
   <meta name="twitter:image:alt" content="AirViewCars dataset scale beside four aerial observations of one Tesla Model Y.">
   <title>AirViewCars | Aerial Views for Active Fine-Grained Vehicle Recognition</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=20261201c">
+  <link rel="stylesheet" href="style.css?v=20261202">
   <script defer src="app.js?v=editorial-20261201"></script>
 </head>
 <body id="top">
@@ -58,12 +58,11 @@
         <h2 id="overview-title">Inside the dataset</h2>
         <p>The car stays parked while our drone circles and climbs. Across 315 models, each photograph carries the car’s identity, its brand and model, and the drone’s measured position relative to it. You can trace one Model&nbsp;Y’s rear window as the drone rises. To see how its roofline differs from a Model&nbsp;3’s, compare photographs taken from a similar <span class="keep-together">angle and distance</span>.</p>
         <p>If you’re building a driving world model, you can check a rendered roofline against the real car from more than one viewpoint. With several cars of each model, you can also see which proportions carry over from one Model&nbsp;Y to another, even when the paint or <span class="keep-together">the surroundings change</span>.</p>
-        <div class="paper-links" role="group" aria-label="Project resources, coming soon">
-          <span role="link" aria-disabled="true" aria-label="Dataset, coming soon" data-resource="dataset">Dataset</span>
-          <span role="link" aria-disabled="true" aria-label="Paper, coming soon" data-resource="paper">Paper</span>
-          <span role="link" aria-disabled="true" aria-label="Code, coming soon" data-resource="code">Code</span>
-          <span class="resource-state">Coming soon</span>
+        <div class="resource-links">
+          <a href="#models">Dataset preview</a>
+          <a href="https://github.com/rileyluolan/AirViewCars">Website on GitHub</a>
         </div>
+        <p class="resource-state">Dataset download, paper and research <span class="keep-together">code are coming soon.</span></p>
       </div>
       <dl class="dataset-scale" aria-label="Evaluation subset">
         <div><dt>Vehicle models</dt><dd>315</dd></div>
@@ -422,13 +421,13 @@
         <p>Suppose a driving world model renders a Model&nbsp;3 and a Model&nbsp;Y on a virtual street. Would a recognizer trained on its renderings tell the real cars apart? AirViewCars lets researchers test that transfer on unseen cars at comparable angles and distances. We’re photographing more models and viewpoints to take the comparison <span class="keep-together">beyond this pair</span>.</p>
       </div>
       <section class="copy" id="resources" aria-labelledby="resources-title">
-        <h2 id="resources-title">Data, paper and code</h2>
+        <h2 id="resources-title">Resources</h2>
         <p>The planned release includes the aerial crops, vehicle IDs, brand and model labels, 3D camera centers and splits <span class="keep-together">by individual car</span>.</p>
-        <div class="release-grid">
-          <div role="link" aria-disabled="true" data-resource="dataset"><h3>Dataset</h3><span class="resource-state">Coming soon</span></div>
-          <div role="link" aria-disabled="true" data-resource="paper"><h3>Paper</h3><span class="resource-state">Coming soon</span></div>
-          <div role="link" aria-disabled="true" data-resource="code"><h3>Code</h3><span class="resource-state">Coming soon</span></div>
+        <div class="resource-links">
+          <a href="#models">Dataset preview</a>
+          <a href="https://github.com/rileyluolan/AirViewCars">Website on GitHub</a>
         </div>
+        <p class="resource-state">Dataset download, paper and research <span class="keep-together">code are coming soon.</span></p>
       </section>
     </div>
   </section>
