@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://rileyluolan.github.io/AirViewCars/assets/editorial/social-card.jpg">
   <meta name="twitter:image:alt" content="AirViewCars dataset scale beside four aerial observations of one Tesla Model Y.">
   <title>AirViewCars | Aerial Views for Active Fine-Grained Vehicle Recognition</title>
-  <link rel="stylesheet" href="style.css?v=20261202f">
+  <link rel="stylesheet" href="style.css?v=20261202g">
   <link rel="stylesheet" href="observations.css?v=20261202d">
   <script defer src="app.js?v=20261202"></script>
   <script defer src="assets/observations/data.js?v=20261202b"></script>
@@ -86,10 +86,26 @@
         <div><dt>Individual cars</dt><dd>1,998</dd></div>
         <div><dt>Aerial images</dt><dd>138,897</dd></div>
       </dl>
-      <div class="copy overview-copy">
-        <h2 id="overview-title">The AirViewCars dataset</h2>
-        <p>The car stays parked while our drone circles and climbs. AirViewCars links each photograph to an individual car, its brand and model, and the drone’s position measured <span class="keep-together">relative to that car</span>.</p>
-        <p>Follow a Model&nbsp;Y’s roofline as the camera rises, then compare it with a Model&nbsp;3 photographed from a similar <span class="keep-together">angle and distance</span>. The measured camera positions let us test which second views make the model easier to identify.</p>
+      <div class="reading-grid dataset-overview">
+        <div class="copy">
+          <h2 id="overview-title">AirViewCars dataset</h2>
+          <p class="overview-lead">From a low angle, you see the headlamps and grille. As the drone climbs, the shape of the roof and glass becomes clearer. AirViewCars captures these changes across <span class="keep-together">hundreds of vehicle models</span>.</p>
+          <p>We photograph parked cars from different directions, heights, and distances. Each crop links to an individual car, its brand and model, and a camera position relative to that vehicle. This lets us compare how two models look from <span class="keep-together">similar angles and distances</span>.</p>
+          <p>Those positions also let us test where to look next. We start with one photograph and select a second position before seeing its image. Our benchmark holds out entire cars, so the task is to identify familiar models on <span class="keep-together">cars left out of training</span>.</p>
+        </div>
+        <figure class="dataset-example">
+          <div class="dataset-example-views">
+            <div>
+              <img src="assets/observations/et7-02.webp" width="640" height="520" loading="lazy" decoding="async" alt="Low frontal drone photograph of an NIO ET7">
+              <p>16.2° · 22.3&nbsp;m</p>
+            </div>
+            <div>
+              <img src="assets/observations/et7-13.webp" width="640" height="520" loading="lazy" decoding="async" alt="Near-overhead drone photograph of the same NIO ET7">
+              <p>73.5° · 41.5&nbsp;m</p>
+            </div>
+          </div>
+          <figcaption>Two photographs of the same NIO ET7, with camera elevation and <span class="keep-together">distance from the car</span>.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
