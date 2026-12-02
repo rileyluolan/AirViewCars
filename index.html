@@ -19,7 +19,7 @@
   <meta name="twitter:image:alt" content="AirViewCars dataset scale beside four aerial observations of one Tesla Model Y.">
   <title>AirViewCars | Aerial Views for Active Fine-Grained Vehicle Recognition</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=20261202e">
+  <link rel="stylesheet" href="style.css?v=20261202f">
   <link rel="stylesheet" href="observations.css?v=20261202d">
   <script defer src="app.js?v=20261202"></script>
   <script defer src="assets/observations/data.js?v=20261202b"></script>
@@ -60,10 +60,27 @@
 
   <section class="section overview" id="dataset" aria-labelledby="overview-title">
     <div class="wrap">
-      <div class="project-actions">
-        <a class="action-link" href="#camera-atlas">Explore camera views</a>
-        <a class="action-link action-secondary" href="https://github.com/rileyluolan/AirViewCars">Website on GitHub</a>
-      </div>
+      <nav class="project-actions" aria-label="Project resources">
+        <a class="action-link" href="#paper-release" aria-describedby="paper-status">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/>
+          </svg>
+          Paper
+        </a>
+        <a class="action-link" href="#code-release" aria-describedby="code-status">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m8 7-5 5 5 5 m8-10 5 5-5 5 M14 5l-4 14"/>
+          </svg>
+          Code
+        </a>
+        <a class="action-link" href="#dataset-release" aria-describedby="dataset-status">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <ellipse cx="12" cy="6" rx="8" ry="3"/>
+            <path d="M4 6v12a8 3 0 0 0 16 0V6 M4 12a8 3 0 0 0 16 0"/>
+          </svg>
+          Dataset
+        </a>
+      </nav>
       <dl class="dataset-scale" aria-label="Recognition benchmark">
         <div><dt>Vehicle models</dt><dd>315</dd></div>
         <div><dt>Brands</dt><dd>68</dd></div>
@@ -486,11 +503,15 @@
       <section class="copy" id="resources" aria-labelledby="resources-title">
         <h2 id="resources-title">Resources</h2>
         <p>The planned release includes the aerial crops, vehicle IDs, brand and model labels, 3D camera centers and splits <span class="keep-together">by individual car</span>.</p>
+        <dl class="resource-status">
+          <div id="paper-release" tabindex="-1"><dt>Paper</dt><dd id="paper-status">Coming soon</dd></div>
+          <div id="code-release" tabindex="-1"><dt>Code</dt><dd id="code-status">Coming soon</dd></div>
+          <div id="dataset-release" tabindex="-1"><dt>Dataset</dt><dd id="dataset-status">Coming soon</dd></div>
+        </dl>
         <div class="resource-links">
           <a href="#models">Dataset preview</a>
           <a href="https://github.com/rileyluolan/AirViewCars">Website on GitHub</a>
         </div>
-        <p class="resource-state">Dataset download, paper and research <span class="keep-together">code are coming soon.</span></p>
       </section>
     </div>
   </section>
