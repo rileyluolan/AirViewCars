@@ -104,3 +104,39 @@
   if (userPaused) starts.forEach(button => { button.hidden = false; });
   sync();
 })();
+
+/* The chapter bar follows the reader, including direct links to subsections. */
+(() => {
+  const header = document.querySelector('.masthead');
+  const chapters = Array.from(header.querySelectorAll('.page-nav a'), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1)),
+  }));
+  let scheduled = false;
+
+  function updateChapter() {
+    scheduled = false;
+    const readingLine = header.offsetHeight + Math.min(window.innerHeight * .22, 132);
+    let current;
+    for (const chapter of chapters) {
+      if (chapter.section.getBoundingClientRect().top <= readingLine) current = chapter;
+    }
+    const pageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (pageBottom) current = chapters.at(-1);
+    for (const chapter of chapters) {
+      if (chapter === current) chapter.link.setAttribute('aria-current', 'location');
+      else chapter.link.removeAttribute('aria-current');
+    }
+  }
+
+  function onScroll() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateChapter);
+  }
+
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('pageshow', onScroll);
+  updateChapter();
+})();
