@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101b28">
   <meta name="description" content="AirViewCars connects drone photographs of 315 vehicle models with individual vehicles and measured camera positions for active fine-grained recognition.">
   <meta property="og:title" content="AirViewCars: Aerial Views for Active Fine-Grained Vehicle Recognition">
-  <meta property="og:description" content="Could you tell a Model Y from a Model 3 as the camera rises above the road? Explore real drone views of 315 vehicle models, each photographed from measured positions.">
+  <meta property="og:description" content="Could you tell two similar car models apart as the camera rises above the road? Explore real drone photographs of 315 models, linked to measured camera positions.">
   <meta property="og:url" content="https://rileyluolan.github.io/AirViewCars/">
   <meta property="og:image" content="https://rileyluolan.github.io/AirViewCars/assets/editorial/social-card.jpg">
   <meta property="og:image:width" content="1200">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AirViewCars: Aerial Views for Active Fine-Grained Vehicle Recognition">
-  <meta name="twitter:description" content="Could you tell a Model Y from a Model 3 as the camera rises above the road? Explore real drone views of 315 vehicle models, each photographed from measured positions.">
+  <meta name="twitter:description" content="Could you tell two similar car models apart as the camera rises above the road? Explore real drone photographs of 315 models, linked to measured camera positions.">
   <meta name="twitter:image" content="https://rileyluolan.github.io/AirViewCars/assets/editorial/social-card.jpg">
   <meta name="twitter:image:alt" content="AirViewCars dataset scale beside four aerial observations of one Tesla Model Y.">
   <title>AirViewCars | Aerial Views for Active Fine-Grained Vehicle Recognition</title>
@@ -47,7 +47,7 @@
         <span class="project-name">AirView<span>Cars</span></span>
         <span class="paper-subtitle">Aerial Views for Active <span class="keep-together">Fine-Grained</span> <span class="keep-together">Vehicle Recognition</span></span>
       </h1>
-      <p class="opening-question">Looking down on traffic, as in Tesla’s Reality View, could you tell a Model&nbsp;Y <span class="keep-together">from a Model&nbsp;3?</span></p>
+      <p class="opening-question">Could you still tell two similar car models apart as <span class="keep-together">the camera rises above the road?</span></p>
       <figure class="opening-film">
         <video id="aerial-film" autoplay muted loop playsinline preload="auto" width="1920" height="1080" poster="assets/promo-poster.jpg?v=natural-ecnu" aria-label="An animated orbit around one Model Y pulls back to grids of vehicles from AirViewCars. The last frame spells ECNU.">
           <source src="assets/airviewcars-promo.mp4?v=natural-ecnu-autoplay" type="video/mp4">
@@ -89,14 +89,14 @@
       <div class="copy dataset-overview">
         <h2 id="overview-title">AirViewCars dataset</h2>
         <p>
-          You can trace one Model&nbsp;Y’s rear window as the drone rises. To see how its roofline differs from a
-          Model&nbsp;3’s, compare photographs taken from a similar angle and distance. The shape of the cabin helps
-          tell the two apart even when <span class="keep-together">the badges are out of sight</span>.
+          Follow a car’s rear window as the drone rises. As the badges slip out of sight, the outline of the
+          cabin gives you a clue. Compare a Model&nbsp;Y and a Model&nbsp;3 from similar angles and distances,
+          and the difference in their rooflines <span class="keep-together">becomes easier to see</span>.
         </p>
         <p>
-          The car stays parked while our drone circles and climbs. Across 315 models, each photograph carries the
-          car’s identity, its brand and model, and the drone’s measured position relative to it. With several cars
-          of each model, you can see which proportions carry over even when the paint or surroundings change.
+          Across 315 models, each photograph carries the car’s identity, its brand and model, and the drone’s
+          measured position relative to it. With several cars of each model, you can see which proportions
+          carry over even when the paint or surroundings change.
           If a first photograph leaves two models plausible, the recorded positions let us test which second view
           helps <span class="keep-together">tell them apart</span>.
         </p>
@@ -190,7 +190,7 @@
     </div>
     <section class="model-comparison" id="compare-models" aria-labelledby="compare-title">
       <div class="copy section-intro">
-        <h3 id="compare-title">Model Y and Model 3 from similar viewpoints</h3>
+        <h3 id="compare-title">Comparing models at similar viewpoints</h3>
         <p>Matching the camera direction, elevation and distance makes it easier to compare the Model&nbsp;Y and Model&nbsp;3. Look at how the cabin and roofline sit over the body in <span class="keep-together">each pair of photographs</span>.</p>
         <div class="comparison-options" role="group" aria-label="Viewpoint pair">
           <button type="button" data-pair="0" aria-pressed="true">Front</button>
@@ -451,7 +451,7 @@
         </article>
         <article class="finding" id="viewpoint-effects">
           <div class="copy">
-            <h3>Teslas from above</h3>
+            <h3>Useful views vary by model</h3>
             <p>Near-overhead views ranked among the best for recognizing the Model&nbsp;Y. For the Model&nbsp;3, those same angles ranked among the weakest. Even within one brand, a different model can call for <span class="keep-together">a different viewpoint</span>.</p>
           </div>
           <figure class="paper-figure heatmaps">
@@ -513,7 +513,7 @@
     <div class="wrap reading-grid closing-grid">
       <div class="copy">
         <h2 id="outlook-title">From a virtual street to a real flight</h2>
-        <p>Suppose a driving world model renders a Model&nbsp;3 and a Model&nbsp;Y on a virtual street. Would a recognizer trained on its renderings tell the real cars apart? AirViewCars lets researchers test that transfer on unseen cars at comparable angles and distances. We’re photographing more models and viewpoints to take the comparison <span class="keep-together">beyond this pair</span>.</p>
+        <p>Suppose a driving world model renders two similar cars on a virtual street. Would a recognizer trained on those images tell the models apart in real drone photographs? AirViewCars lets researchers test that transfer on unseen cars at comparable angles and distances. We’re continuing to photograph more models from a wider range of viewpoints <span class="keep-together">to extend those comparisons</span>.</p>
       </div>
       <section class="copy" id="resources" aria-labelledby="resources-title">
         <h2 id="resources-title">Resources</h2>
