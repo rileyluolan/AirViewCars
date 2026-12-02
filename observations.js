@@ -17,7 +17,6 @@
     if (image.getAttribute('src') !== view.src) image.src = view.src;
     image.alt = alt;
     showMeasurements(panel, view);
-    return image;
   }
 
   function setPressed(options, selected) {
@@ -189,9 +188,8 @@
     const photo = atlas.querySelector('.atlas-photograph');
     const medium = atlas.querySelector('[data-atlas-medium]');
     const name = atlas.querySelector('[data-atlas-name]');
-    const slider = atlas.querySelector('#view-slider');
-    const counter = atlas.querySelector('[data-atlas-index]');
-    const play = atlas.querySelector('[data-atlas-play]');
+    const previous = atlas.querySelector('[data-atlas-prev]');
+    const nextView = atlas.querySelector('[data-atlas-next]');
     const plot = atlas.querySelector('.atlas-plot');
     const canvas = plot.querySelector('canvas');
     const pointLayer = plot.querySelector('.atlas-points');
@@ -211,8 +209,6 @@
     let drag;
     let flight;
     let route;
-    let playing = false;
-    let nextFlight;
 
     function drawMap() {
       const moving = flight && route.progress < 1 ? vehiclePosition(pose) : null;
@@ -225,28 +221,13 @@
 
     function markDestination(next) {
       index = next;
-      const view = capture.views[index];
-      slider.value = index + 1;
-      slider.setAttribute('aria-valuetext',
-        `View ${index + 1} of ${capture.views.length}, azimuth ${measurement(view.azimuth, '°')}, ` +
-        `elevation ${measurement(view.elevation, '°')}, distance ${measurement(view.range, ' metres')}`);
-      counter.value = `${index + 1} / ${capture.views.length}`;
+      previous.setAttribute('aria-disabled', String(index === 0));
+      nextView.setAttribute('aria-disabled', String(index === capture.views.length - 1));
       setPressed(points, points[index]);
     }
 
     function photograph() {
-      return showPhoto(photo, capture.views[index], `Drone photograph ${index + 1} of one ${capture.name}`);
-    }
-
-    function stopReplay() {
-      clearTimeout(nextFlight);
-      playing = false;
-      play.textContent = 'Play views';
-      play.setAttribute('aria-pressed', 'false');
-    }
-
-    function scheduleNext() {
-      if (playing) nextFlight = setTimeout(() => flyTo((index + 1) % capture.views.length), 800);
+      showPhoto(photo, capture.views[index], `Drone photograph ${index + 1} of one ${capture.name}`);
     }
 
     function showArrived() {
@@ -255,7 +236,7 @@
     }
 
     function flyTo(next) {
-      if (index === next) return;
+      if (next < 0 || next >= capture.views.length || index === next) return;
       if (flight) cancelAnimationFrame(flight.frame);
       const from = pose;
       const target = capture.views[next];
@@ -275,31 +256,36 @@
       flight = move;
       markDestination(next);
       drawMap();
+      const destination = new Image();
+      destination.src = target.src;
+      const decoded = destination.decode?.().catch(() => {});
 
       function arrive() {
         if (flight !== move) return;
         route.progress = 1;
         pose = target;
         drawMap();
-        const image = photograph();
         const finish = () => {
           if (flight !== move) return;
           flight = undefined;
+          photograph();
           showArrived();
-          scheduleNext();
         };
-        if (image.decode) image.decode().then(finish, finish);
+        if (decoded) decoded.then(finish);
         else finish();
       }
-      if (reduced.matches) {
+      if (reduced.matches || from === target) {
         arrive();
         return;
       }
 
-      const duration = Math.min(2450, 950 + Math.abs(change) * 5.3 + Math.abs(target.range - from.range) * 12);
+      const duration = Math.min(2100, 740 + Math.abs(change) * 5 + Math.abs(target.elevation - from.elevation) * 4 +
+        Math.abs(target.range - from.range) * 10);
       function animate(model) {
         if (flight !== move) return;
-        if (!model) medium.textContent = 'Camera path preview';
+        const preview = Boolean(model && renderer.draw(model, from));
+        photo.toggleAttribute('data-flying', preview);
+        medium.textContent = preview ? '3D flight' : 'Camera path preview';
         let start;
         function frame(now) {
           if (flight !== move) return;
@@ -308,11 +294,7 @@
           const eased = t * t * (3 - 2 * t);
           pose = positionAt(eased);
           route.progress = eased;
-          if (model && renderer.draw(model, pose)) {
-            photo.dataset.flying = '';
-            medium.textContent = '3D flight preview';
-            showMeasurements(photo, pose);
-          }
+          if (preview && renderer.draw(model, pose)) showMeasurements(photo, pose);
           drawMap();
           if (t < 1) move.frame = requestAnimationFrame(frame);
           else arrive();
@@ -326,13 +308,7 @@
       } else animate(null);
     }
 
-    function chooseView(next) {
-      stopReplay();
-      flyTo(next);
-    }
-
     function selectCapture(option) {
-      stopReplay();
       if (flight) cancelAnimationFrame(flight.frame);
       flight = route = undefined;
       capture = data.captures[Number(option.dataset.capture)];
@@ -348,11 +324,10 @@
           `${measurement(view.elevation, '°')} elevation, ${measurement(view.range, ' m')}`;
         point.setAttribute('aria-label', label);
         point.title = label;
-        point.addEventListener('click', () => chooseView(i));
+        point.addEventListener('click', () => flyTo(i));
         return point;
       });
       pointLayer.replaceChildren(...points);
-      slider.max = capture.views.length;
       pose = capture.views[0];
       markDestination(0);
       photograph();
@@ -401,22 +376,11 @@
       const [dx, dy] = rotations[event.key];
       rotate(angle.yaw + dx * Math.PI / 18, angle.pitch + dy * Math.PI / 36);
     });
-    slider.addEventListener('input', () => chooseView(Number(slider.value) - 1));
-    play.addEventListener('click', () => {
-      if (playing) {
-        stopReplay();
-        return;
-      }
-      playing = true;
-      play.textContent = 'Pause views';
-      play.setAttribute('aria-pressed', 'true');
-      if (!flight) flyTo((index + 1) % capture.views.length);
-    });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopReplay(); });
+    previous.addEventListener('click', () => flyTo(index - 1));
+    nextView.addEventListener('click', () => flyTo(index + 1));
     if ('IntersectionObserver' in window) {
       const visibility = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) stopReplay();
-        else if (renderer && !reduced.matches) void renderer.load(capture.reconstruction);
+        if (entry.isIntersecting && renderer && !reduced.matches) void renderer.load(capture.reconstruction);
       });
       visibility.observe(atlas);
     }

@@ -20,11 +20,11 @@
   <title>AirViewCars | Aerial Views for Active Fine-Grained Vehicle Recognition</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css?v=20261202c">
-  <link rel="stylesheet" href="observations.css?v=20261202c">
+  <link rel="stylesheet" href="observations.css?v=20261202d">
   <script defer src="app.js?v=20261202"></script>
   <script defer src="assets/observations/data.js?v=20261202b"></script>
   <script defer src="flight-renderer.js?v=20261202"></script>
-  <script defer src="observations.js?v=20261202c"></script>
+  <script defer src="observations.js?v=20261202d"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#dataset">Skip to the dataset</a>
@@ -108,12 +108,12 @@
             <canvas aria-hidden="true"></canvas>
             <div class="atlas-points"></div>
           </div>
-          <div class="map-key"><span>Drag to rotate</span><span>10 m ground grid</span></div>
+          <div class="map-key"><span>Drag to rotate · Select a camera</span><span>10 m ground grid</span></div>
         </div>
         <figure class="atlas-photograph">
           <figcaption class="atlas-panel-heading">
             <strong data-atlas-name>Tesla Model Y</strong>
-            <span data-atlas-medium>Drone photograph</span>
+            <span data-atlas-medium role="status">Drone photograph</span>
           </figcaption>
           <div class="atlas-media">
             <img data-atlas-image src="assets/observations/model-y-01.webp" width="640" height="520" loading="lazy" decoding="async" alt="Front aerial photograph of one Tesla Model Y">
@@ -124,13 +124,11 @@
             <div><dt>Elevation</dt><dd data-angle="elevation">21.8°</dd></div>
             <div><dt>Distance</dt><dd data-angle="range">11.8 m</dd></div>
           </dl>
+          <div class="atlas-controls" role="group" aria-label="Camera views">
+            <button type="button" data-atlas-prev aria-disabled="true"><span aria-hidden="true">←</span> Previous view</button>
+            <button type="button" data-atlas-next>Next view <span aria-hidden="true">→</span></button>
+          </div>
         </figure>
-      </div>
-      <div class="atlas-controls">
-        <label for="view-slider">Sample view</label>
-        <input type="range" id="view-slider" min="1" max="15" value="1">
-        <output for="view-slider" data-atlas-index aria-hidden="true">1 / 15</output>
-        <button type="button" class="atlas-play" data-atlas-play aria-pressed="false">Play views</button>
       </div>
     </div>
 
