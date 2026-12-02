@@ -218,29 +218,8 @@ figcaption { margin-top: .8rem; color: var(--muted); font-size: .9375rem; line-h
 }
 .action-link:hover { color: white; background: #28475f; }
 .dataset-overview {
-  align-items: center;
+  max-width: 54rem;
   margin-top: clamp(2.1rem, 4.2vw, 3.65rem);
-}
-.overview-lead {
-  color: var(--navy);
-  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
-  line-height: 1.55;
-}
-.dataset-example { min-width: 0; width: min(100%, 35rem); }
-.dataset-example-views {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--line);
-  background: var(--line);
-}
-.dataset-example-views > div { background: var(--soft); }
-.dataset-example-views p {
-  padding: .1rem .5rem .72rem;
-  color: var(--ink);
-  font-size: .9375rem;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
 }
 .dataset-scale {
   display: grid;
