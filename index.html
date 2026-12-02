@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://rileyluolan.github.io/AirViewCars/assets/editorial/social-card.jpg">
   <meta name="twitter:image:alt" content="AirViewCars dataset scale beside four aerial observations of one Tesla Model Y.">
   <title>AirViewCars | Aerial Views for Active Fine-Grained Vehicle Recognition</title>
-  <link rel="stylesheet" href="style.css?v=20261202h">
+  <link rel="stylesheet" href="style.css?v=20261202i">
   <link rel="stylesheet" href="observations.css?v=20261202d">
   <script defer src="app.js?v=20261202"></script>
   <script defer src="assets/observations/data.js?v=20261202b"></script>
@@ -88,9 +88,29 @@
       </dl>
       <div class="copy dataset-overview">
         <h2 id="overview-title">AirViewCars dataset</h2>
-        <p>From a low angle, you see the headlamps and grille. As the drone climbs, the shape of the roof and glass becomes clearer. AirViewCars captures these changes across <span class="keep-together">hundreds of vehicle models</span>.</p>
-        <p>We photograph parked cars from different directions, heights, and distances. Each crop links to an individual car, its brand and model, and a camera position relative to that vehicle. This lets us compare how two models look from <span class="keep-together">similar angles and distances</span>.</p>
-        <p>Those positions also let us test where to look next. We start with one photograph and select a second position before seeing its image. Our benchmark holds out entire cars, so the task is to identify familiar models on <span class="keep-together">cars left out of training</span>.</p>
+        <p>
+          Headlamps and grilles can help tell cars apart from the ground. As a drone climbs, the roofline and
+          the shape of the glass become easier to see. We built AirViewCars to capture that change on real cars.
+          Each car stays parked while the drone photographs it from different directions, heights and distances.
+          We kept difficult shots where the car was still visible enough <span class="keep-together">to use for recognition</span>.
+        </p>
+        <p>
+          Every crop carries a brand and model label, an ID for the individual car, and the camera position
+          relative to that car. The front of the car defines the reference direction, whichever way it is parked.
+          We record azimuth and elevation along with the straight-line distance from the car in metres.
+          We can follow the same car from different viewpoints or compare models photographed <span class="keep-together">from similar positions</span>.
+        </p>
+        <p>
+          The benchmark includes three to ten individual cars per model, with a median of 66 photographs per car.
+          We keep all photographs of a car in the same split. At test time, the recognizer has to identify a familiar
+          model on a different physical car, with <span class="keep-together">its own set of viewpoints</span>.
+        </p>
+        <p>
+          Those camera positions also let us test where to look next. Starting with the same photograph, two strategies
+          can pick different positions from the recorded set. Each sees the next photograph only after it chooses.
+          We compare recognition accuracy by the number of views used and by the estimated time for
+          <span class="keep-together">travel and image capture</span>.
+        </p>
       </div>
     </div>
   </section>
