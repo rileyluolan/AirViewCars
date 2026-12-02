@@ -137,7 +137,7 @@ figcaption { margin-top: .8rem; color: var(--muted); font-size: .9375rem; line-h
 }
 .resource-links a:hover { color: var(--ink); }
 .resource-state { color: var(--muted); font-size: .9375rem; margin-top: .4rem; }
-.opening-film, .inline-player { position: relative; }
+.opening-film { position: relative; }
 .opening-film {
   width: min(100%, 54rem);
   margin: clamp(.65rem, 1.6svh, 1.2rem) auto 0;
@@ -233,16 +233,7 @@ figcaption { margin-top: .8rem; color: var(--muted); font-size: .9375rem; line-h
   text-underline-offset: .2em;
 }
 .section-links a:hover { color: var(--ink); }
-.reconstruction {
-  align-items: center;
-  gap: clamp(1.2rem, 3.5vw, 2.7rem);
-  margin: clamp(2rem, 4vw, 3.2rem) auto 0;
-  padding-top: 1.3rem;
-  border-top: 1px solid var(--line);
-}
 .sequence-views img { aspect-ratio: 4/3; object-fit: contain; }
-.identity-render { width: 100%; max-width: 22rem; justify-self: center; }
-.identity-render video { aspect-ratio: 4/3; object-fit: contain; }
 .paper-figure { min-width: 0; }
 .paper-figure a { display: block; cursor: zoom-in; }
 .paper-figure img { width: 100%; height: auto; object-fit: contain; }
@@ -391,7 +382,6 @@ footer button { padding: .4rem 0; border: 0; background: none; color: var(--mute
   :root { --gutter: 1.125rem; }
   .wordmark { font-size: 1rem; }
   .families-grid { grid-template-columns: 1fr; }
-  .identity-render { max-width: 21rem; }
   .scene-sequences { padding: .8rem .55rem; }
   .scene-sequences h3 { margin-inline: .25rem; }
   .sequence-views img { aspect-ratio: 1; }

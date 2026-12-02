@@ -285,7 +285,7 @@
         if (flight !== move) return;
         const preview = Boolean(model && renderer.draw(model, from));
         photo.toggleAttribute('data-flying', preview);
-        medium.textContent = preview ? '3D flight' : 'Camera path preview';
+        medium.textContent = preview ? 'Flight animation' : 'Camera path preview';
         let start;
         function frame(now) {
           if (flight !== move) return;
@@ -303,7 +303,7 @@
       }
 
       if (renderer) {
-        if (!photo.hasAttribute('data-flying')) medium.textContent = 'Loading 3D view';
+        if (!photo.hasAttribute('data-flying')) medium.textContent = 'Loading preview';
         renderer.load(capture.reconstruction).then(animate);
       } else animate(null);
     }

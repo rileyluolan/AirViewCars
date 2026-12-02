@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101b28">
-  <meta name="description" content="AirViewCars pairs drone photographs of 315 vehicle models with the identity of each car and the position of the camera for aerial recognition and view synthesis.">
+  <meta name="description" content="AirViewCars connects drone photographs of 315 vehicle models with individual vehicles and measured camera positions for active fine-grained recognition.">
   <meta property="og:title" content="AirViewCars: Aerial Views for Active Fine-Grained Vehicle Recognition">
   <meta property="og:description" content="Could you tell a Model Y from a Model 3 as the camera rises above the road? Explore real drone views of 315 vehicle models, each photographed from measured positions.">
   <meta property="og:url" content="https://rileyluolan.github.io/AirViewCars/">
@@ -19,12 +19,12 @@
   <meta name="twitter:image:alt" content="AirViewCars dataset scale beside four aerial observations of one Tesla Model Y.">
   <title>AirViewCars | Aerial Views for Active Fine-Grained Vehicle Recognition</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=20261202c">
+  <link rel="stylesheet" href="style.css?v=20261202e">
   <link rel="stylesheet" href="observations.css?v=20261202d">
   <script defer src="app.js?v=20261202"></script>
   <script defer src="assets/observations/data.js?v=20261202b"></script>
   <script defer src="flight-renderer.js?v=20261202"></script>
-  <script defer src="observations.js?v=20261202d"></script>
+  <script defer src="observations.js?v=20261202e"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#dataset">Skip to the dataset</a>
@@ -50,7 +50,7 @@
       </h1>
       <p class="opening-question">Looking down on traffic, as in Tesla’s Reality View, could you tell a Model&nbsp;Y <span class="keep-together">from a Model&nbsp;3?</span></p>
       <figure class="opening-film">
-        <video id="aerial-film" autoplay muted loop playsinline preload="auto" width="1920" height="1080" poster="assets/promo-poster.jpg?v=natural-ecnu" aria-label="An aerial orbit around one Model Y pulls back to grids of vehicles from AirViewCars. The last frame spells ECNU.">
+        <video id="aerial-film" autoplay muted loop playsinline preload="auto" width="1920" height="1080" poster="assets/promo-poster.jpg?v=natural-ecnu" aria-label="An animated orbit around one Model Y pulls back to grids of vehicles from AirViewCars. The last frame spells ECNU.">
           <source src="assets/airviewcars-promo.mp4?v=natural-ecnu-autoplay" type="video/mp4">
         </video>
         <button id="film-start" class="film-start" type="button" data-film-start="aerial-film" hidden>Play video</button>
@@ -73,7 +73,7 @@
       <div class="copy overview-copy">
         <h2 id="overview-title">The AirViewCars dataset</h2>
         <p>The car stays parked while our drone circles and climbs. AirViewCars links each photograph to an individual car, its brand and model, and the drone’s position measured <span class="keep-together">relative to that car</span>.</p>
-        <p>Follow a Model&nbsp;Y’s roofline as the camera rises, then compare it with a Model&nbsp;3 photographed from a similar <span class="keep-together">angle and distance</span>. The same records let us ask which view would help a recognizer most and give driving world models real photographs to <span class="keep-together">check their renderings against</span>.</p>
+        <p>Follow a Model&nbsp;Y’s roofline as the camera rises, then compare it with a Model&nbsp;3 photographed from a similar <span class="keep-together">angle and distance</span>. The measured camera positions let us test which second views make the model easier to identify.</p>
       </div>
     </div>
   </section>
@@ -81,11 +81,10 @@
   <section class="section wrap" id="observations" aria-labelledby="observations-title">
     <div class="copy section-intro">
       <h2 id="observations-title">How the drone sees one car</h2>
-      <p>The Model&nbsp;Y in the film was photographed from the front at about 12&nbsp;metres and from nearly overhead at 40&nbsp;metres. Rotate the hemisphere and choose a camera. Follow the reconstructed flight to <span class="keep-together">the recorded photograph</span>.</p>
+      <p>The Model&nbsp;Y in the film was photographed from the front at about 12&nbsp;metres and from nearly overhead at 40&nbsp;metres. Choose a position on the hemisphere to see <span class="keep-together">the photograph taken there</span>.</p>
     </div>
     <nav class="section-links" aria-label="Viewpoints contents">
       <a href="#camera-atlas">Camera explorer</a>
-      <a href="#identity">3D reconstruction</a>
       <a href="#capture-comparison">Ground and aerial views</a>
     </nav>
 
@@ -132,20 +131,6 @@
       </div>
     </div>
 
-    <div id="identity" class="reading-grid reconstruction">
-      <div class="copy">
-        <h3>3D reconstruction from the same flight</h3>
-        <p>We used photographs of this Model&nbsp;Y to reconstruct the car in 3D. A virtual camera can then make a continuous orbit, including positions between the ones <span class="keep-together">visited by the drone</span>.</p>
-      </div>
-      <figure class="identity-render">
-        <div class="inline-player">
-          <video id="identity-orbit" autoplay muted loop playsinline preload="metadata" width="960" height="720" poster="assets/identity-orbit-poster.jpg" aria-label="Continuous 3D reconstruction of the same Tesla Model Y from its aerial photographs">
-            <source src="assets/identity-orbit.mp4" type="video/mp4">
-          </video>
-          <button class="film-start" type="button" data-film-start="identity-orbit" hidden>Play reconstruction</button>
-        </div>
-      </figure>
-    </div>
     <figure id="capture-comparison" class="paper-figure paper-overview">
       <a href="assets/figures/dataset_view_index.webp?v=complete-20261130" target="_blank" rel="noopener" aria-label="Enlarge figure: Aligned ground views in MvCars and six sets of aerial photographs with camera positions in AirViewCars">
         <img src="assets/figures/dataset_view_index.webp?v=complete-20261130" width="2400" height="1012" alt="Aligned ground views in MvCars and six sets of aerial photographs with camera positions in AirViewCars">
@@ -465,9 +450,9 @@
   <section class="section scene-section" id="worlds" aria-labelledby="worlds-title">
     <div class="wrap reading-grid">
       <div class="copy">
-        <h2 id="worlds-title">Real photographs for testing new views</h2>
+        <h2 id="worlds-title">Aerial references for simulation</h2>
         <p>In profile, the BYD Dolphin ends in a short hatch, while the NIO ET7’s rear glass slopes toward the trunk. The overhead photographs show how far the glass extends <span class="keep-together">across each roof</span>.</p>
-        <p>To test a view generator, set aside an overhead photograph and give it the oblique views. Ask for the car from the recorded angle and distance. The photograph you held back shows where the glass should <span class="keep-together">meet the bodywork</span>.</p>
+        <p>Researchers could use these photographs to evaluate driving simulators. Comparing rendered and real views at similar angles and distances would show whether the simulator preserves features such as <span class="keep-together">the shape of the roof</span>.</p>
       </div>
       <figure class="scene-sequences">
         <div class="sequence-row">
