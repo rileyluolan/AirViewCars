@@ -89,27 +89,22 @@
       <div class="copy dataset-overview">
         <h2 id="overview-title">AirViewCars dataset</h2>
         <p>
-          Headlamps and grilles can help tell cars apart from the ground. As a drone climbs, the roofline and
-          the shape of the glass become easier to see. We built AirViewCars to capture that change on real cars.
-          Each car stays parked while the drone photographs it from different directions, heights and distances.
-          We kept difficult shots where the car was still visible enough <span class="keep-together">to use for recognition</span>.
+          You can trace one Model&nbsp;Y’s rear window as the drone rises. To see how its roofline differs from a
+          Model&nbsp;3’s, compare photographs taken from a similar angle and distance. The shape of the cabin helps
+          tell the two apart even when <span class="keep-together">the badges are out of sight</span>.
         </p>
         <p>
-          Every crop carries a brand and model label, an ID for the individual car, and the camera position
-          relative to that car. The front of the car defines the reference direction, whichever way it is parked.
-          We record azimuth and elevation along with the straight-line distance from the car in metres.
-          We can follow the same car from different viewpoints or compare models photographed <span class="keep-together">from similar positions</span>.
+          The car stays parked while our drone circles and climbs. Across 315 models, each photograph carries the
+          car’s identity, its brand and model, and the drone’s measured position relative to it. With several cars
+          of each model, you can see which proportions carry over even when the paint or surroundings change.
+          If a first photograph leaves two models plausible, the recorded positions let us test which second view
+          helps <span class="keep-together">tell them apart</span>.
         </p>
         <p>
-          The benchmark includes three to ten individual cars per model, with a median of 66 photographs per car.
-          We keep all photographs of a car in the same split. At test time, the recognizer has to identify a familiar
-          model on a different physical car, with <span class="keep-together">its own set of viewpoints</span>.
-        </p>
-        <p>
-          Those camera positions also let us test where to look next. Starting with the same photograph, two strategies
-          can pick different positions from the recorded set. Each sees the next photograph only after it chooses.
-          We compare recognition accuracy by the number of views used and by the estimated time for
-          <span class="keep-together">travel and image capture</span>.
+          If you’re building a driving world model, you can check a rendered roofline against the real car from
+          more than one viewpoint. Set the virtual camera to a recorded angle and distance, then compare the shape
+          of the cabin with its real counterpart. Repeating the comparison at different elevations would show whether
+          the simulation preserves the model’s proportions <span class="keep-together">as the camera moves</span>.
         </p>
       </div>
     </div>
